@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小红书监控系统 - 功能演示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .nav {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .nav-item {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background: white;
+            border-bottom-color: #ff6b6b;
+            color: #ff6b6b;
+        }
+        
+        .content {
+            padding: 30px;
+            min-height: 500px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .account-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .account-card {
+            border: 1px solid #e9ecef;
+            border-radius: 15px;
+            padding: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .account-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .account-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .account-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .account-stat {
+            text-align: center;
+        }
+        
+        .account-stat-number {
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+        
+        .account-stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .keyword-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .keyword-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .keyword-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .keyword-trend {
+            color: #28a745;
+            font-size: 0.9rem;
+        }
+        
+        .chart-placeholder {
+            background: #f8f9fa;
+            height: 300px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 1.2rem;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌸 小红书监控系统</h1>
+            <p>智能数据分析 · 内容洞察 · 竞品监控</p>
+        </div>
+        
+        <div class="nav">
+            <div class="nav-item active" onclick="showTab('dashboard')">📊 仪表板</div>
+            <div class="nav-item" onclick="showTab('accounts')">👤 账号监控</div>
+            <div class="nav-item" onclick="showTab('keywords')">🔍 关键词监控</div>
+            <div class="nav-item" onclick="showTab('analytics')">📈 数据分析</div>
+        </div>
+        
+        <div class="content">
+            <!-- 仪表板 -->
+            <div id="dashboard" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">监控账号</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">关键词</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">125.6K</div>
+                        <div class="stat-label">总浏览量</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">4.2%</div>
+                        <div class="stat-label">平均互动率</div>
+                    </div>
+                </div>
+                
+                <div class="chart-placeholder">
+                    📈 数据趋势图表 (ECharts可视化)
+                </div>
+                
+                <h3 style="margin-bottom: 20px;">🔥 热门内容建议</h3>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 15px;">
+                    <p>• 秋季护肤指南 - 预计热度: 85%</p>
+                    <p>• 时尚穿搭技巧 - 预计热度: 78%</p>
+                    <p>• 美食制作教程 - 预计热度: 72%</p>
+                </div>
+            </div>
+            
+            <!-- 账号监控 -->
+            <div id="accounts" class="tab-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                    <h2>账号监控列表</h2>
+                    <button class="btn">+ 添加账号</button>
+                </div>
+                
+                <div class="account-grid">
+                    <div class="account-card">
+                        <div class="account-name">🎨 美妆达人小王</div>
+                        <div class="account-stats">
+                            <div class="account-stat">
+                                <div class="account-stat-number">85K</div>
+                                <div class="account-stat-label">粉丝数</div>
+                            </div>
+                            <div class="account-stat">
+                                <div class="account-stat-number">8.5%</div>
+                                <div class="account-stat-label">互动率</div>
+                            </div>
+                            <div class="account-stat">
+                                <div class="account-stat-number">128</div>
+                                <div class="account-stat-label">笔记数</div>
+                            </div>
+                        </div>
+                        <button class="btn">查看详情</button>
+                    </div>
+                    
+                    <div class="account-card">
+                        <div class="account-name">👗 时尚博主Lisa</div>
+                        <div class="account-stats">
+                            <div class="account-stat">
+                                <div class="account-stat-number">72K</div>
+                                <div class="account-stat-label">粉丝数</div>
+                            </div>
+                            <div class="account-stat">
+                                <div class="account-stat-number">7.2%</div>
+                                <div class="account-stat-label">互动率</div>
+                            </div>
+                            <div class="account-stat">
+                                <div class="account-stat-number">95</div>
+                                <div class="account-stat-label">笔记数</div>
+                            </div>
+                        </div>
+                        <button class="btn">查看详情</button>
+                    </div>
+                    
+                    <div class="account-card">
+                        <div class="account-name">🍜 生活记录者</div>
+                        <div class="account-stats">
+                            <div class="account-stat">
+                                <div class="account-stat-number">45K</div>
+                                <div class="account-stat-label">粉丝数</div>
+                            </div>
+                            <div class="account-stat">
+                                <div class="account-stat-number">6.8%</div>
+                                <div class="account-stat-label">互动率</div>
+                            </div>
+                            <div class="account-stat">
+                                <div class="account-stat-number">67</div>
+                                <div class="account-stat-label">笔记数</div>
+                            </div>
+                        </div>
+                        <button class="btn">查看详情</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 关键词监控 -->
+            <div id="keywords" class="tab-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                    <h2>关键词监控</h2>
+                    <button class="btn">+ 添加关键词</button>
+                </div>
+                
+                <div class="keyword-list">
+                    <div class="keyword-item">
+                        <div class="keyword-name">美妆</div>
+                        <div class="keyword-trend">↗️ 热度上升 15%</div>
+                    </div>
+                    <div class="keyword-item">
+                        <div class="keyword-name">护肤</div>
+                        <div class="keyword-trend">↗️ 热度上升 8%</div>
+                    </div>
+                    <div class="keyword-item">
+                        <div class="keyword-name">穿搭</div>
+                        <div class="keyword-trend">→ 热度稳定</div>
+                    </div>
+                    <div class="keyword-item">
+                        <div class="keyword-name">美食</div>
+                        <div class="keyword-trend">↗️ 热度上升 12%</div>
+                    </div>
+                    <div class="keyword-item">
+                        <div class="keyword-name">旅行</div>
+                        <div class="keyword-trend">↘️ 热度下降 3%</div>
+                    </div>
+                    <div class="keyword-item">
+                        <div class="keyword-name">健身</div>
+                        <div class="keyword-trend">↗️ 热度上升 20%</div>
+                    </div>
+                </div>
+                
+                <div class="chart-placeholder">
+                    📊 关键词热度趋势图
+                </div>
+            </div>
+            
+            <!-- 数据分析 -->
+            <div id="analytics" class="tab-content">
+                <h2 style="margin-bottom: 30px;">数据分析报告</h2>
+                
+                <div class="chart-placeholder">
+                    📈 互动率趋势分析
+                </div>
+                
+                <div class="chart-placeholder">
+                    🎯 内容类型分布
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 15px; margin-top: 20px;">
+                    <h3 style="margin-bottom: 15px;">🤖 AI 洞察建议</h3>
+                    <p>• 美妆类内容在下午2-4点发布效果最佳</p>
+                    <p>• 添加话题标签可提升30%的曝光率</p>
+                    <p>• 视频内容比图文内容互动率高45%</p>
+                    <p>• 建议关注"秋季护肤"相关热点话题</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showTab(tabName) {
+            // 隐藏所有标签页
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // 移除所有导航项的active类
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            
+            // 显示选中的标签页
+            document.getElementById(tabName).classList.add('active');
+            
+            // 添加active类到对应的导航项
+            event.target.classList.add('active');
+        }
+        
+        // 添加一些交互效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    alert('功能演示：' + this.textContent + '\n\n这是一个静态演示页面，展示了小红书监控系统的主要功能界面。\n\n实际系统包含：\n• React + TypeScript 前端\n• FastAPI + Python 后端\n• 数据可视化图表\n• 实时数据监控\n• AI智能分析');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

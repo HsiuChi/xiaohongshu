@@ -1,0 +1,89 @@
+version: '3'
+
+services:
+  api:
+    build: 
+      context: .
+      dockerfile: api/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./:/app
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/xhs_monitor
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - postgres
+      - redis
+    restart: always
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload
+  
+  celery_worker:
+    build: 
+      context: .
+      dockerfile: api/Dockerfile
+    volumes:
+      - ./:/app
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/xhs_monitor
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - redis
+      - postgres
+    restart: always
+    command: celery -A api.worker worker --loglevel=info
+  
+  celery_beat:
+    build: 
+      context: .
+      dockerfile: api/Dockerfile
+    volumes:
+      - ./:/app
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/xhs_monitor
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - redis
+      - postgres
+    restart: always
+    command: celery -A api.worker beat --loglevel=info
+  
+  flower:
+    build: 
+      context: .
+      dockerfile: api/Dockerfile
+    ports:
+      - "5555:5555"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/xhs_monitor
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - redis
+      - celery_worker
+    restart: always
+    command: celery -A api.worker flower
+  
+  postgres:
+    image: postgres:14
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./data/init.sql:/docker-entrypoint-initdb.d/init.sql
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=xhs_monitor
+    ports:
+      - "5432:5432"
+    restart: always
+  
+  redis:
+    image: redis:6
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    restart: always
+
+volumes:
+  postgres_data:
+  redis_data: 

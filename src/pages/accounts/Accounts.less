@@ -1,0 +1,229 @@
+.accounts-page {
+  .header-actions {
+    display: flex;
+    gap: 12px;
+    
+    .search-input {
+      width: 240px;
+    }
+  }
+
+  .stats-row {
+    margin-bottom: 20px;
+  }
+
+  .table-card {
+    .account-info {
+      display: flex;
+      align-items: center;
+      
+      .avatar {
+        margin-right: 12px;
+        
+        img {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          object-fit: cover;
+        }
+        
+        .anticon {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          background-color: #f0f0f0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 20px;
+          color: #bfbfbf;
+        }
+      }
+      
+      .details {
+        .name {
+          font-weight: 500;
+          color: rgba(0, 0, 0, 0.85);
+          margin-bottom: 2px;
+        }
+        
+        .account-id {
+          color: rgba(0, 0, 0, 0.45);
+          font-size: 12px;
+        }
+      }
+    }
+    
+    .action-buttons {
+      display: flex;
+      
+      button {
+        padding: 0 8px;
+      }
+    }
+  }
+}
+
+// Styles for the add account modal
+.tips {
+  margin-top: 16px;
+  background-color: #f9f9f9;
+  padding: 12px 16px;
+  border-radius: 4px;
+  
+  h4 {
+    margin-bottom: 8px;
+    color: rgba(0, 0, 0, 0.65);
+  }
+  
+  ol {
+    padding-left: 16px;
+    margin-bottom: 0;
+    
+    li {
+      margin-bottom: 4px;
+      color: rgba(0, 0, 0, 0.65);
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+// Responsive styles
+@media (max-width: 768px) {
+  .accounts-page {
+    .header-actions {
+      flex-direction: column;
+      
+      .search-input {
+        width: 100%;
+        margin-bottom: 12px;
+      }
+      
+      button {
+        width: 100%;
+        margin-bottom: 8px;
+        
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+} 
+
+.account-list-container {
+  padding: 16px;
+  
+  .account-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  
+  .account-list-actions {
+    display: flex;
+    align-items: center;
+  }
+
+  .loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+  }
+
+  .account-card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09);
+    transition: all 0.3s;
+    
+    &:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      transform: translateY(-2px);
+    }
+    
+    .account-card-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 16px;
+      
+      .account-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background-size: cover;
+        background-position: center;
+        margin-right: 12px;
+        background-color: #f0f0f0;
+      }
+      
+      .account-info {
+        flex: 1;
+        
+        .account-name {
+          font-weight: 500;
+          font-size: 16px;
+          margin-bottom: 2px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          max-width: 120px;
+        }
+        
+        .account-follow {
+          font-size: 12px;
+          color: rgba(0, 0, 0, 0.45);
+        }
+      }
+    }
+    
+    .account-stats {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      
+      .stat-item {
+        text-align: center;
+        flex: 1;
+        
+        .stat-value {
+          font-size: 16px;
+          font-weight: 500;
+          margin-bottom: 2px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          
+          .trend-up {
+            color: #52c41a;
+            font-size: 12px;
+            margin-left: 4px;
+          }
+          
+          .trend-down {
+            color: #f5222d;
+            font-size: 12px;
+            margin-left: 4px;
+          }
+        }
+        
+        .stat-label {
+          font-size: 12px;
+          color: rgba(0, 0, 0, 0.45);
+        }
+      }
+    }
+    
+    .account-trend {
+      .trend-label {
+        font-size: 12px;
+        color: rgba(0, 0, 0, 0.45);
+        text-align: center;
+        margin-top: 4px;
+      }
+    }
+  }
+} 
